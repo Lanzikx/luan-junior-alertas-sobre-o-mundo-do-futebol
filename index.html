@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FutApp - Resultados ao Vivo</title>
+    <style>
+        :root {
+            --primary-color: #00b050;
+            --background: #121212;
+            --surface: #1e1e1e;
+            --text-main: #ffffff;
+            --text-secondary: #a0a0a0;
+            --border: #2c2c2c;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--background);
+            color: var(--text-main);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* Container simulando a tela de um smartphone */
+        .app-container {
+            width: 100%;
+            max-width: 420px;
+            height: 100vh;
+            max-height: 850px;
+            background-color: var(--background);
+            display: flex;
+            flex-direction: column;
+            border-radius: 0;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        @media (min-width: 480px) {
+            .app-container {
+                border-radius: 24px;
+                border: 8px solid #2a2a2a;
+            }
+        }
+
+        /* Cabeçalho do App */
+        header {
+            background-color: var(--surface);
+            padding: 16px;
+            text-align: center;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            border-bottom: 1px solid var(--border);
+        }
+
+        /* Conteúdo Rolável */
+        .content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 16px;
+        }
+
+        .date-title {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Card da Partida */
+        .match-card {
+            background-color: var(--surface);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 12px;
+            border: 1px solid var(--border);
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .match-card:hover {
+            transform: scale(1.02);
+        }
+
+        .match-header {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            margin-bottom: 12px;
+        }
+
+        .live-badge {
+            color: #ff3b30;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .live-dot {
+            width: 8px;
+            height: 8px;
+            background-color: #ff3b30;
+            border-radius: 50%;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.4; }
+            100% { opacity: 1; }
+        }
+
+        .teams-container {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .team {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 1rem;
+            font-weight: 500;
+        }
+
+        .team-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .team-logo {
+            width: 24px;
+            height: 24px;
+            background-color: #333;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+        }
+
+        .score {
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        /* Barra de Navegação Inferior (Estilo App) */
+        nav {
+            background-color: var(--surface);
+            display: flex;
+            justify-content: space-around;
+            padding: 12px 0;
+            border-top: 1px solid var(--border);
+        }
+
+        .nav-item {
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 0.75rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            cursor: pointer;
+        }
+
+        .nav-item.active {
+            color: var(--primary-color);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- Cabeçalho -->
+        <header>
+            ⚽ Placar Ao Vivo
+        </header>
+
+        <!-- Corpo com os Jogos -->
+        <div class="content">
+            <div class="date-title">Hoje, Jogos em Andamento</div>
+
+            <!-- Jogo 1 (Ao Vivo) -->
+            <div class="match-card">
+                <div class="match-header">
+                    <span>Brasileirão Série A</span>
+                    <div class="live-badge">
+                        <div class="live-dot"></div> 78' AO VIVO
+                    </div>
+                </div>
+                <div class="teams-container">
+                    <div class="team">
+                        <div class="team-info">
+                            <div class="team-logo">FLA</div>
+                            <span>Flamengo</span>
+                        </div>
+                        <span class="score">2</span>
+                    </div>
+                    <div class="team">
+                        <div class="team-info">
+                            <div class="team-logo">PAL</div>
+                            <span>Palmeiras</span>
+                        </div>
+                        <span class="score">1</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Jogo 2 (Encerrado) -->
+            <div class="match-card">
+                <div class="match-header">
+                    <span>UEFA Champions League</span>
+                    <span>ENCERRADO</span>
+                </div>
+                <div class="teams-container">
+                    <div class="team">
+                        <div class="team-info">
+                            <div class="team-logo">RMA</div>
+                            <span>Real Madrid</span>
+                        </div>
+                        <span class="score">3</span>
+                    </div>
+                    <div class="team">
+                        <div class="team-info">
+                            <div class="team-logo">MCI</div>
+                            <span>Man. City</span>
+                        </div>
+                        <span class="score">2</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Jogo 3 (Não iniciado) -->
+            <div class="match-card">
+                <div class="match-header">
+                    <span>Libertadores</span>
+                    <span>21:30</span>
+                </div>
+                <div class="teams-container">
+                    <div class="team">
+                        <div class="team-info">
+                            <div class="team-logo">BOC</div>
+                            <span>Boca Juniors</span>
+                        </div>
+                        <span class="score">-</span>
+                    </div>
+                    <div class="team">
+                        <div class="team-info">
+                            <div class="team-logo">RIV</div>
+                            <span>River Plate</span>
+                        </div>
+                        <span class="score">-</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menu Inferior -->
+        <nav>
+            <button class="nav-item active">
+                <span>🏠</span>
+                <span>Jogos</span>
+            </button>
+            <button class="nav-item">
+                <span>⭐</span>
+                <span>Favoritos</span>
+            </button>
+            <button class="nav-item">
+                <span>📊</span>
+                <span>Tabelas</span>
+            </button>
+        </nav>
+    </div>
+
+</body>
+</html>
